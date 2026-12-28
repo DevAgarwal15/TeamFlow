@@ -31,12 +31,26 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    # Django apps
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
+    # Third-party apps
+    'rest_framework',
+    'drf_spectacular',
+
+    # TeamFlow apps
+    'apps.accounts',
+    'apps.organizations',
+    'apps.teams',
+    'apps.projects',
+    'apps.tasks',
+    'apps.notifications',
+    'apps.activity_logs',
 ]
 
 MIDDLEWARE = [
