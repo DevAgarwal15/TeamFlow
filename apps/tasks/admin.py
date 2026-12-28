@@ -1,3 +1,6 @@
 from django.contrib import admin
+from .models import Task, TaskAssignment, Comment
 
-# Register your models here.
+admin.site.register(Task)
+admin.site.register(TaskAssignment)
+admin.site.register(Comment)
