@@ -1,6 +1,6 @@
 from django.conf import settings
 from django.db import models
-
+from django.core.exceptions import ValidationError
 
 class Team(models.Model):
     organization = models.ForeignKey(
@@ -39,3 +39,10 @@ class TeamMembership(models.Model):
 
     def __str__(self):
         return f"{self.user} - {self.team}"
+
+    def clean(self):
+        if self.team_id and self.user_id:
+            if self.team.organization_id != self.user.organization_id:
+                raise ValidationError(
+                    "User and Team must belong to the same organization."
+                )

@@ -1,6 +1,6 @@
 from django.conf import settings
 from django.db import models
-
+from django.core.exceptions import ValidationError
 
 class Task(models.Model):
 
@@ -33,6 +33,15 @@ class Task(models.Model):
     def __str__(self):
         return self.title
 
+    def clean(self):
+        if self.pk and self.primary_owner_id:
+            if not self.assignments.filter(
+                user_id=self.primary_owner_id
+            ).exists():
+                raise ValidationError(
+                    "Primary Owner must be one of the task assignees."
+                )
+
 
 class TaskAssignment(models.Model):
     task = models.ForeignKey(
@@ -57,6 +66,15 @@ class TaskAssignment(models.Model):
 
     def __str__(self):
         return f"{self.task} - {self.user}"
+
+    def clean(self):
+        if self.task_id and self.user_id:
+            if not self.task.project.memberships.filter(
+                user_id=self.user_id
+            ).exists():
+                raise ValidationError(
+                    "Assignee must be a member of the Project."
+                )
 
 
 class Comment(models.Model):
